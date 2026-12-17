@@ -1,0 +1,144 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+main {
+    background-image: url("https://wallpapershome.com/images/wallpapers/christmas-wallpaper-3840x2160-holiday-yuletide-decor-28653.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 32px 24px; 
+}
+
+main section {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 0 auto 24px auto; 
+    max-width: 900px; 
+}
+
+main section:last-child {
+    margin-bottom: 0;
+}
+
+/* Hulló hó */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 200%;
+    pointer-events: none;
+    z-index: 10;
+    background-image:
+        radial-gradient(4px 4px at 40px 60px, white 99%, transparent),
+        radial-gradient(3px 3px at 100px 150px, white 99%, transparent),
+        radial-gradient(5px 5px at 200px 250px, white 99%, transparent),
+        radial-gradient(3px 3px at 300px 100px, white 99%, transparent),
+        radial-gradient(4px 4px at 400px 300px, white 99%, transparent);
+    background-size: 450px 350px;
+    animation: hoeses 12s linear infinite;
+}
+
+body::after {
+    background-size: 300px 250px;
+    animation: hoeses 18s linear infinite;
+    opacity: 0.6;
+    transform: translateX(50px);
+}
+
+@keyframes hoeses {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(100%);
+    }
+}
+
+header {
+    background: rgba(75, 48, 39, 0.85);
+    color: white;
+    text-align: center;
+    padding: 45px 20px;
+}
+
+header h1 {
+    font-size: 45px;
+    margin-bottom: 12px;
+}
+
+header p {
+    font-size: 18px;
+}
+
+main {
+    max-width: 1000px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+.kep {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.kep img {
+    width: 100%;
+    max-height: 350px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.idezet, .vers {
+    background: rgba(255, 255, 255, 0.88);
+    padding: 30px;
+    margin-bottom: 25px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+h2 {
+    color: #805849;
+    margin-bottom: 20px;
+}
+
+.idezet p {
+    font-size: 21px;
+    font-style: italic;
+    line-height: 1.7;
+}
+
+.vers p {
+    font-size: 18px;
+    line-height: 1.9;
+}
+
+footer {
+    background: rgba(75, 48, 39, 0.85);
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+.vissza {
+    display: inline-block;
+    margin: 20px;
+    padding: 12px 22px;
+    background: #69483c;
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    transition: 0.3s;
+}
+
+.vissza:hover {
+    background: #a77b65;
+    transform: scale(1.05);
+}
