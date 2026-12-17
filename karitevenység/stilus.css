@@ -1,0 +1,101 @@
+/* Az egész oldal alapbeállításai */
+body {
+    background-color: #f4f7f6; /* Világos háttérszín */
+    font-family: Arial, sans-serif; /* Betűtípus */
+    color: #333333; /* Szövegszín (sötétszürke) */
+    margin: 0;
+    padding: 20px;
+}
+
+/* A középen lévő fehér kártya/doboz */
+.kartya {
+    background-color: #ffffff;
+    max-width: 700px; /* Legfeljebb ilyen széles lehet */
+    margin: 0 auto; /* Ez teszi középre */
+    padding: 30px;
+    border-radius: 15px; /* Lekerekített sarkok */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Finom árnyék */
+    border-top: 8px solid #b30000; /* Piros felső díszcsík */
+    text-align: center;
+}
+
+/* Főcím (dátum) */
+h1 {
+    color: #b30000; /* Ünnepi piros */
+    font-size: 36px;
+    margin-bottom: 5px;
+}
+
+/* Alcím */
+h2 {
+    color: #1f5c3e; /* Fenyőzöld */
+    font-size: 20px;
+    margin-top: 0;
+}
+
+/* Kép formázása */
+img {
+    max-width: 100%; /* Ne lógjon ki a dobozból */
+    height: auto;
+    border-radius: 10px;
+    margin: 20px 0;
+    border: 3px solid #1f5c3e;
+}
+
+/* Bekezdések */
+p {
+    font-size: 16px;
+    line-height: 1.6; /* Sorköz a jobb olvashatóságért */
+    text-align: left;
+}
+
+/* Idézet doboz */
+.idezet {
+    background-color: #fff8e7; /* Meleg krémszín */
+    border-left: 5px solid #d4a017; /* Arany csík bal oldalon */
+    padding: 15px;
+    margin: 25px 0;
+    font-style: italic; /* Dőlt betű */
+    color: #555555;
+    text-align: center;
+}
+
+/* "Vissza a főoldalra" gomb (link) */
+.gomb {
+    display: inline-block;
+    background-color: #1f5c3e;
+    color: #ffffff;
+    text-decoration: none; /* Eltünteti a link aláhúzását */
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* Mi történjen, ha ráviszed az egeret a gombra */
+.gomb:hover {
+    background-color: #b30000; /* Pirosra vált */
+}
+/* Színek és alapváltozók egy helyen */
+:root {
+    --zold-sotet: #091e14;
+    --zold-fo: #184a32;
+    --zold-vilagos: #eef6f1;
+    --piros: #b30000;
+    --piros-sotet: #5c0909;
+    --arany: #e0aa1f;
+    --feher: #ffffff;
+    --szoveg: #2e2e2e;
+    --szurke: #666666;
+    --arnyek: 0 12px 30px rgba(0, 0, 0, 0.16);
+}
+
+/* Alapbeállítások */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+

@@ -1,0 +1,571 @@
+<<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>December 17. – Adventi Kalendárium | 9. osztály</title>
+    <style>
+        /* Színek és alapváltozók egy helyen */
+        :root {
+            --zold-sotet: #091e14;
+            --zold-fo: #184a32;
+            --zold-vilagos: #eef6f1;
+            --piros: #b30000;
+            --arany: #e0aa1f;
+            --feher: #ffffff;
+            --szoveg: #2e2e2e;
+            --szurke: #666666;
+            --arnyek: 0 12px 30px rgba(0, 0, 0, 0.16);
+        }
+
+        /* Alapbeállítások */
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Karácsonyos, meleg fényfoltos háttér */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: var(--szoveg);
+            background-color: #0b1f16;
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(224, 170, 31, 0.22), transparent 35%),
+                radial-gradient(circle at 85% 20%, rgba(179, 0, 0, 0.25), transparent 38%),
+                radial-gradient(circle at 50% 85%, rgba(212, 160, 23, 0.16), transparent 45%),
+                linear-gradient(135deg, #091d13 0%, #163d29 48%, #240c0c 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        /* Animáció */
+        @keyframes beuszas {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Navigációs sáv */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(18, 12, 12, 0.88);
+            backdrop-filter: blur(8px);
+            border-bottom: 2px solid var(--arany);
+        }
+
+        .nav-tartalom {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .nav-logo {
+            color: #ffe699;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .nav-linkek {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-linkek a {
+            color: #f2f2f2;
+            text-decoration: none;
+            font-size: 15px;
+            transition: color 0.2s ease;
+        }
+
+        .nav-linkek a:hover {
+            color: var(--arany);
+        }
+
+        .nav-vissza {
+            background-color: var(--piros);
+            color: var(--feher);
+            text-decoration: none;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: background-color 0.2s ease;
+        }
+
+        .nav-vissza:hover {
+            background-color: #8f0000;
+        }
+
+        /* Fő doboz */
+        .oldal {
+            max-width: 960px;
+            margin: 35px auto;
+            padding: 0 20px;
+            animation: beuszas 0.7s ease-out;
+        }
+
+        /* Hero fejrész */
+        .hero {
+            background-color: var(--feher);
+            border-radius: 24px;
+            padding: 45px 35px;
+            text-align: center;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+            border-top: 10px solid var(--piros);
+            border-bottom: 4px solid var(--arany);
+            margin-bottom: 30px;
+        }
+
+        .cimke-sor {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .cimke {
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .cimke.arany {
+            background-color: #fff4d6;
+            color: #9e7000;
+            border: 1px solid var(--arany);
+        }
+
+        .cimke.piros {
+            background-color: #fde8e8;
+            color: var(--piros);
+            border: 1px solid #e6a8a8;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            color: var(--piros);
+            margin: 5px 0 10px 0;
+        }
+
+        .alcim {
+            font-size: 18px;
+            color: var(--zold-fo);
+            max-width: 650px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Általános szekció kártyák */
+        .szekcio {
+            background-color: var(--feher);
+            border-radius: 20px;
+            padding: 35px;
+            margin-bottom: 28px;
+            box-shadow: var(--arnyek);
+        }
+
+        .szekcio-cim {
+            color: var(--zold-fo);
+            font-size: 26px;
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 24px;
+        }
+
+        /* Kép galéria */
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .kep-kartya {
+            margin: 0;
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 10px 22px rgba(0, 0, 0, 0.16);
+            border: 3px solid var(--zold-fo);
+        }
+
+        .kep-kartya img {
+            width: 100%;
+            height: 290px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .kep-kartya:hover img {
+            transform: scale(1.06);
+        }
+
+        .kep-kartya figcaption {
+            background: rgba(18, 12, 12, 0.9);
+            color: var(--feher);
+            padding: 12px 16px;
+            text-align: left;
+        }
+
+        .kep-kartya figcaption strong {
+            display: block;
+            font-size: 16px;
+            color: #ffe299;
+        }
+
+        .kep-kartya figcaption span {
+            font-size: 14px;
+            color: #e6e6e6;
+        }
+
+        /* Szövegdoboz */
+        .szoveg-doboz p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #404040;
+            max-width: 780px;
+            margin: 0 auto 14px auto;
+        }
+
+        /* Program kártyák */
+        .program-racs {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .program-kartya {
+            background-color: var(--zold-vilagos);
+            border: 1px solid #c5dfd2;
+            border-radius: 16px;
+            padding: 22px;
+            text-align: center;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .program-kartya:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(31, 92, 62, 0.16);
+        }
+
+        .program-kartya .ikon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .program-kartya h3 {
+            color: var(--zold-fo);
+            margin: 5px 0 8px 0;
+            font-size: 18px;
+        }
+
+        .program-kartya p {
+            margin: 0;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #4a4a4a;
+        }
+
+        /* Idővonal */
+        .idovonal {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            max-width: 700px;
+            margin: 0 auto;
+            border-left: 4px solid var(--arany);
+            padding-left: 22px;
+        }
+
+        .idovonal-elem {
+            position: relative;
+            background-color: #fafafa;
+            border: 1px solid #e6e6e6;
+            border-radius: 12px;
+            padding: 16px 20px;
+        }
+
+        .idopont {
+            display: inline-block;
+            background-color: var(--zold-fo);
+            color: var(--feher);
+            font-weight: bold;
+            font-size: 13px;
+            padding: 4px 10px;
+            border-radius: 12px;
+            margin-bottom: 6px;
+        }
+
+        .idovonal-elem strong {
+            display: block;
+            color: var(--piros);
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .idovonal-elem p {
+            margin: 0;
+            font-size: 14px;
+            color: var(--szurke);
+        }
+
+        /* Idézet szekció */
+        .idezet-szekcio {
+            background: linear-gradient(135deg, #fff8e7, #ffeec2);
+            border-left: 8px solid var(--arany);
+            border-radius: 20px;
+            padding: 35px 40px;
+            text-align: center;
+            box-shadow: var(--arnyek);
+            margin-bottom: 28px;
+        }
+
+        .idezojel {
+            font-size: 54px;
+            line-height: 0.6;
+            color: var(--arany);
+            font-family: Georgia, serif;
+        }
+
+        blockquote {
+            font-size: 21px;
+            font-style: italic;
+            color: #3d3d3d;
+            margin: 12px auto;
+            max-width: 680px;
+            line-height: 1.6;
+        }
+
+        .idezet-szerzo {
+            font-size: 14px;
+            font-weight: bold;
+            color: #8c6500;
+            margin: 10px 0 0 0;
+        }
+
+        /* Vissza gomb */
+        .vissza-doboz {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .gomb {
+            display: inline-block;
+            background-color: var(--piros);
+            color: var(--feher);
+            text-decoration: none;
+            padding: 15px 38px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 16px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .gomb:hover {
+            background-color: #8f0000;
+            transform: translateY(-3px);
+        }
+
+        /* Lábjegyzet */
+        footer {
+            text-align: center;
+            color: #f2e8cf;
+            font-size: 14px;
+            padding-bottom: 30px;
+        }
+
+        /* Mobil nézet */
+        @media (max-width: 720px) {
+            .nav-linkek {
+                display: none;
+            }
+
+            .hero {
+                padding: 30px 20px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .galeria,
+            .program-racs {
+                grid-template-columns: 1fr;
+            }
+
+            .szekcio {
+                padding: 24px 18px;
+            }
+
+            blockquote {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Felső navigációs sáv -->
+    <nav class="navbar">
+        <div class="nav-tartalom">
+            <span class="nav-logo"> Advent 2026</span>
+            <ul class="nav-linkek">
+                <li><a href="#galeria">Galéria</a></li>
+                <li><a href="#program">Program</a></li>
+                <li><a href="#idovonal">Idővonal</a></li>
+                <li><a href="#idezet">Idézet</a></li>
+            </ul>
+            <a href="index.html" class="nav-vissza">← Főoldal</a>
+        </div>
+    </nav>
+
+    <!-- Fő tartalom -->
+    <main class="oldal">
+
+        <!-- Hero kártya / Fejrész -->
+        <header class="hero">
+            <div class="cimke-sor">
+                <span class="cimke arany">Adventi Kalendárium • 17. ablak</span>
+                <span class="cimke piros">⏳ Már csak 7 nap karácsonyig</span>
+            </div>
+            <h1>December 17.</h1>
+            <p class="alcim">A mi osztályunk közös ünnepi napja – amikor egy kicsit megállt az iskola, és elkezdődött a karácsonyi hangulat.</p>
+        </header>
+
+        <!-- Kétképes galéria szekció -->
+        <section id="galeria" class="szekcio">
+            <h2 class="szekcio-cim">Pillanatképek a napunkról</h2>
+            <div class="galeria">
+                <figure class="kep-kartya">
+                    <img src="https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=900&q=80" alt="Karácsonyi fények és díszek">
+                    <figcaption>
+                        <strong>Ünnepi fények</strong>
+                        <span>Már reggel ünnepi díszbe öltözött a terem.</span>
+                    </figcaption>
+                </figure>
+
+                <figure class="kep-kartya">
+                    <img src="osztaly_diszites.jpg" alt="A 9. osztály közösen díszíti a termet és a karácsonyfát">
+                    <figcaption>
+                        <strong>Közös díszítés</strong>
+                        <span>Együtt raktuk fel a hópelyheket és a díszeket a fára.</span>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Történet / Bekezdés szekció -->
+        <section class="szekcio szoveg-doboz">
+            <h2 class="szekcio-cim">Mi történt ma az osztályban?</h2>
+            <p>
+                Ma igazán különleges nap volt a 9. osztályban! A negyedik óra után közösen nekiláttunk a terem 
+                feldíszítésének: felkerültek a meleg fényű égősorok, az ablakokra a saját készítésű papírhópelyhek, 
+                és a kis karácsonyfánk is megtelt piros és arany gömbökkel.
+            </p>
+            <p>
+                Közben halk karácsonyi zene szólt, és mindenki hozott egy kis finomságot – mézeskalácsot, bejglit 
+                vagy forró teát. Jó érzés volt egy kicsit félretenni a sok dolgozatot és felelést, és csak 
+                egyszerűen jól érezni magunkat együtt.
+            </p>
+        </section>
+
+        <!-- Program kártyák -->
+        <section id="program" class="szekcio">
+            <h2 class="szekcio-cim">A mai nap programjai</h2>
+            <div class="program-racs">
+                <div class="program-kartya">
+                    <div class="ikon"></div>
+                    <h3>Terem- és fadíszítés</h3>
+                    <p>Égősorok, girlandok, papírhópelyhek és a közös karácsonyfa feldíszítése.</p>
+                </div>
+                <div class="program-kartya">
+                    <div class="ikon"></div>
+                    <h3>Forró tea & sütik</h3>
+                    <p>Mindenki hozott valami finomat, így igazi kis ünnepi büfét csináltunk.</p>
+                </div>
+                <div class="program-kartya">
+                    <div class="ikon"></div>
+                    <h3>Osztálykarácsonyi névhúzás</h3>
+                    <p>Titokban mindenki kihúzta, kinek készít majd kis ajándékot.</p>
+                </div>
+                <div class="program-kartya">
+                    <div class="ikon"></div>
+                    <h3>Zene & közös fotózás</h3>
+                    <p>Karácsonyi lejátszási lista mellett elkészültek az idei ünnepi képek.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Idővonal -->
+        <section id="idovonal" class="szekcio">
+            <h2 class="szekcio-cim">A nap menete</h2>
+            <div class="idovonal">
+                <div class="idovonal-elem">
+                    <span class="idopont">11:30</span>
+                    <div class="tartalom">
+                        <strong>Előkészületek</strong>
+                        <p>Kipakoltuk a dobozokat, szétválogattuk a díszeket és elindítottuk a zenét.</p>
+                    </div>
+                </div>
+                <div class="idovonal-elem">
+                    <span class="idopont">12:00</span>
+                    <div class="tartalom">
+                        <strong>Közös díszítés</strong>
+                        <p>Csapatmunkában felkerültek az égősorok, a hópelyhek és a fára a gömbök.</p>
+                    </div>
+                </div>
+                <div class="idovonal-elem">
+                    <span class="idopont">12:45</span>
+                    <div class="tartalom">
+                        <strong>Névhúzás és teázás</strong>
+                        <p>Kihúztuk az ajándékozás neveit, közben elfogyott az összes mézeskalács.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Idézet szekció -->
+        <section id="idezet" class="idezet-szekcio">
+            <span class="idezojel">“</span>
+            <blockquote>
+                A karácsony nem a tárgyakról szól, hanem arról a melegségről, amit egymás szívébe viszünk.
+            </blockquote>
+            <p class="idezet-szerzo">— Adventi gondolat, december 17.</p>
+        </section>
+
+        <!-- Vissza gomb és lábléc -->
+        <div class="vissza-doboz">
+            <a href="index.html" class="gomb">← Vissza a főoldalra</a>
+        </div>
+
+        <footer>
+            <p>Készítette: 9. osztály • Adventi Kalendárium 2026</p>
+        </footer>
+
+    </main>
+
+</body>
+</html>
