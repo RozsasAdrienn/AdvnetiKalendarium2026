@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Karacsonyi osztalybemutato</title>
+  <style>
+    :root {
+      --pine: #12392a;
+      --red: #b93232;
+      --gold: #f2cb67;
+      --cream: #fff8e8;
+      --ink: #1d2b25;
+      --ice: #edf7f3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #091b14;
+      color: var(--ink);
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    .presentation {
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      padding: 7vh 8vw;
+      background:
+        radial-gradient(circle at 92% 12%, rgba(242,203,103,.16), transparent 18%),
+        linear-gradient(135deg, #fffdf7 0%, var(--cream) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .slide.active { display: flex; flex-direction: column; }
+    .slide::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 18px;
+      height: 100%;
+      background: repeating-linear-gradient(
+        180deg,
+        var(--red) 0 38px,
+        #fff 38px 76px
+      );
+    }
+    h1, h2, h3 { margin: 0; }
+    h1 {
+      color: var(--pine);
+      font-size: clamp(52px, 7vw, 92px);
+      line-height: .98;
+      letter-spacing: -3px;
+    }
+    h2 {
+      color: var(--pine);
+      font-size: clamp(38px, 5vw, 66px);
+      margin-bottom: 4vh;
+      letter-spacing: -1.5px;
+    }
+    h3 { color: var(--red); font-size: clamp(20px, 2vw, 30px); }
+    p, li { font-size: clamp(20px, 2.2vw, 32px); line-height: 1.35; }
+    .eyebrow {
+      color: var(--red);
+      font-weight: 800;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 2vh;
+    }
+    .title-slide {
+      justify-content: center;
+      background:
+        linear-gradient(rgba(18,57,42,.72), rgba(18,57,42,.92)),
+        radial-gradient(circle at 75% 30%, #e9d88f 0 8%, transparent 9%),
+        var(--pine);
+      color: white;
+    }
+    .title-slide h1 { color: white; max-width: 900px; }
+    .title-slide .eyebrow { color: var(--gold); }
+    .title-slide .sub { color: #f7edc8; margin-top: 3vh; }
+    .snow {
+      position: absolute;
+      right: 6vw;
+      top: 8vh;
+      font-size: clamp(110px, 16vw, 220px);
+      opacity: .85;
+      filter: drop-shadow(0 12px 20px rgba(0,0,0,.18));
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2vw;
+      width: 100%;
+    }
+    .card {
+      background: white;
+      border: 2px solid #efe4c4;
+      border-radius: 24px;
+      padding: 3vh 2vw;
+      box-shadow: 0 12px 30px rgba(52,71,58,.08);
+      min-height: 190px;
+    }
+    .card .icon {
+      display: block;
+      font-size: clamp(44px, 5vw, 72px);
+      margin-bottom: 1vh;
+    }
+    ul { margin: 0; padding-left: 1.2em; }
+    li { margin: .5em 0; }
+    .split {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 5vw;
+      align-items: center;
+      height: 70%;
+    }
+    .big-icon {
+      font-size: clamp(130px, 18vw, 240px);
+      text-align: center;
+      filter: drop-shadow(0 18px 20px rgba(18,57,42,.12));
+    }
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5vw;
+      align-items: start;
+    }
+    .week {
+      border-top: 8px solid var(--gold);
+      padding-top: 2vh;
+      background: rgba(255,255,255,.7);
+      padding: 2vh 1.2vw;
+      border-radius: 0 0 18px 18px;
+      min-height: 280px;
+    }
+    .quote {
+      font-size: clamp(32px, 4.2vw, 58px);
+      line-height: 1.2;
+      max-width: 900px;
+      color: var(--pine);
+      font-weight: 800;
+    }
+    .accent { color: var(--red); }
+    .countdown {
+      display: flex;
+      gap: 2vw;
+      align-items: center;
+      justify-content: center;
+      height: 55%;
+    }
+    .number {
+      width: 19vw;
+      max-width: 230px;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      background: var(--pine);
+      color: white;
+      border-radius: 50%;
+      font-size: clamp(60px, 8vw, 120px);
+      font-weight: 900;
+      box-shadow: 0 12px 0 var(--gold);
+    }
+    .controls {
+      position: fixed;
+      z-index: 20;
+      right: 24px;
+      bottom: 18px;
+      display: flex;
+      gap: 8px;
+    }
+    button {
+      width: 48px;
+      height: 48px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(18,57,42,.92);
+      color: white;
+      font-size: 22px;
+      cursor: pointer;
+    }
+    .progress {
+      position: fixed;
+      z-index: 21;
+      left: 18px;
+      bottom: 24px;
+      color: white;
+      background: rgba(18,57,42,.72);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    @media print {
+      body { overflow: visible; background: white; }
+      .slide {
+        display: flex !important;
+        flex-direction: column;
+        width: 13.333in;
+        height: 7.5in;
+        page-break-after: always;
+      }
+      .controls, .progress { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="presentation" id="presentation">
+    <section class="slide title-slide active">
+      <div class="eyebrow">Osztálykarácsony 2026</div>
+      <h1>Karácsony<br>az osztályban</h1>
+      <p class="sub">Adventi történetek - hagyományok - közös pillanatok</p>
+      <div class="snow" aria-hidden="true">🎄</div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">1. fejezet</div>
+      <h2>Mit ünneplünk karácsonykor?</h2>
+      <div class="split">
+        <div>
+          <p>A karácsony Jézus születésének ünnepe a keresztények számára. A róla szóló elbeszélések szerint Betlehemben született, bölcsőbe fektették, és a világosság, a remény és a szeretet jelképe lett.</p>
+          <p>Ma már sokféle, szép családi és közösségi hagyomány kapcsolódik hozzá.</p>
+        </div>
+        <div class="big-icon" aria-hidden="true">✨</div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">2. fejezet</div>
+      <h2>Az advent várakozás</h2>
+      <div class="countdown">
+        <div class="number">4</div>
+        <p><strong>Négy adventi hét</strong><br>Négy gyertya a koszorún - minden héten eggyel több láng világít.</p>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">3. fejezet</div>
+      <h2>Négy adventi gyertya</h2>
+      <div class="timeline">
+        <article class="week"><h3>1. gyertya</h3><p>Remény</p></article>
+        <article class="week"><h3>2. gyertya</h3><p>Béke</p></article>
+        <article class="week"><h3>3. gyertya</h3><p>Öröm</p></article>
+        <article class="week"><h3>4. gyertya</h3><p>Szeretet</p></article>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">4. fejezet</div>
+      <h2>Hangulatot teremtünk</h2>
+      <div class="grid">
+        <article class="card"><span class="icon">🕯️</span><h3>Gyertyák</h3><p>Meleg, otthonos fény</p></article>
+        <article class="card"><span class="icon">🎵</span><h3>Dalok</h3><p>Ismerős karácsonyi dallamok</p></article>
+        <article class="card"><span class="icon">🎁</span><h3>Ajándék</h3><p>A figyelem is ajándék</p></article>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">5. fejezet</div>
+      <h2>Magyar karácsonyi hagyományok</h2>
+      <div class="grid">
+        <article class="card"><span class="icon">🎄</span><h3>Fenyőfa</h3><p>Díszekkel, fényekkel</p></article>
+        <article class="card"><span class="icon">🍲</span><h3>Ünnepi menü</h3><p>Halászlé, bejgli, sütemények</p></article>
+        <article class="card"><span class="icon">🌟</span><h3>Betlehemezés</h3><p>A Jézus születésének története</p></article>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">6. fejezet</div>
+      <h2>Szokások más országokból</h2>
+      <div class="split">
+        <ul>
+          <li><strong>Nagy-Britannia:</strong> karácsonyi pulyka és puding</li>
+          <li><strong>Németország:</strong> karácsonyi vásár és mézeskalács</li>
+          <li><strong>Olaszország:</strong> a La Befana mesés alakja</li>
+          <li><strong>Lengyelország:</strong> a karácsonyi vacsora 12 étellel</li>
+        </ul>
+        <div class="big-icon" aria-hidden="true">🌍</div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">7. fejezet</div>
+      <h2>Adni is ünnep</h2>
+      <div class="split">
+        <div class="quote">A legjobb ajándék: <span class="accent">az, amellyel másnak örömet szerzünk.</span></div>
+        <div class="big-icon" aria-hidden="true">🎁</div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">Kvíz</div>
+      <h2>Mennyire figyeltél?</h2>
+      <ul>
+        <li>Hány gyertya van az adventi koszorún?</li>
+        <li>Melyik magyar karácsonyi sütemény a legismertebb?</li>
+        <li>Mit ünneplünk karácsonykor a keresztény hagyomány szerint?</li>
+      </ul>
+    </section>
+
+    <section class="slide title-slide">
+      <div class="eyebrow">Kellemes ünnepeket!</div>
+      <h1>Békés és<br>boldog karácsonyt!</h1>
+      <p class="sub">Köszönjük a figyelmet! 🎄</p>
+    </section>
+  </main>
+
+  <div class="progress" id="progress">1 / 10</div>
+  <div class="controls">
+    <button id="prev" aria-label="Előző dia">‹</button>
+    <button id="next" aria-label="Következő dia">›</button>
+  </div>
+
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    const progress = document.getElementById('progress');
+    let index = 0;
+
+    function show(nextIndex) {
+      index = (nextIndex + slides.length) % slides.length;
+      slides.forEach((slide, i) => slide.classList.toggle('active', i === index));
+      progress.textContent = `${index + 1} / ${slides.length}`;
+    }
+
+    document.getElementById('prev').addEventListener('click', () => show(index - 1));
+    document.getElementById('next').addEventListener('click', () => show(index + 1));
+    document.addEventListener('keydown', event => {
+      if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(event.key)) show(index + 1);
+      if (['ArrowLeft', 'PageUp', 'Backspace'].includes(event.key)) show(index - 1);
+      if (event.key === 'Home') show(0);
+      if (event.key === 'End') show(slides.length - 1);
+    });
+  </script>
+</body>
+</html>
