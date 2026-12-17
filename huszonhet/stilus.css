@@ -1,0 +1,162 @@
+/* Alapbeállítások és színpaletta */
+:root {
+    --hatter-kint: #eef2f5;       /* Hideg, világos téli háttér */
+    --kartya-szin: #fcfdfe;       /* Finom törtfehér papírhatás */
+    --fokek: #1d3557;             /* Mély, klasszikus éjkék */
+    --masodlagos-kek: #457b9d;    /* Tompított palakék */
+    --halvany-kek: #d5e1e8;       /* Diszkrét elválasztó vonalakhoz */
+    --szoveg-szin: #2c353d;       /* Lágyított fekete a jobb olvashatóságért */
+    --mellekszoveg: #64748b;      /* Szürkéskék képaláíráshoz, dátumhoz */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--hatter-kint);
+    color: var(--szoveg-szin);
+    line-height: 1.75;
+    padding: 40px 20px;
+}
+
+/* Fő elrendezés */
+.oldal-keret {
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+/* Felső navigáció */
+.felso-menu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    font-size: 0.9rem;
+}
+
+.vissza-link {
+    color: var(--masodlagos-kek);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.vissza-link:hover {
+    color: var(--fokek);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.honap-jelzo {
+    color: var(--mellekszoveg);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.78rem;
+}
+
+/* A fő kártya / lap */
+.nap-kartya {
+    background-color: var(--kartya-szin);
+    padding: 56px 64px;
+    border: 1px solid var(--halvany-kek);
+    box-shadow: 0 10px 30px rgba(29, 53, 87, 0.05);
+}
+
+/* Fejléc és a nagy dátum */
+.fejlec {
+    text-align: center;
+    margin-bottom: 40px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--halvany-kek);
+}
+
+.nap-szam {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 4.5rem;
+    font-weight: 400;
+    color: var(--fokek);
+    line-height: 1;
+    margin-bottom: 12px;
+    letter-spacing: -0.02em;
+}
+
+h1 {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 1.45rem;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--masodlagos-kek);
+}
+
+/* Kép formázása */
+.kep-doboz {
+    margin-bottom: 40px;
+}
+
+.kep-doboz img {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: contrast(0.95) saturate(0.9); /* Kicsit lágyabb, filmfotós hatás */
+}
+
+.kep-doboz figcaption {
+    margin-top: 10px;
+    font-size: 0.85rem;
+    color: var(--mellekszoveg);
+    text-align: right;
+    font-style: italic;
+}
+
+/* Szöveges tartalom */
+.gondolat {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 1.1rem;
+    margin-bottom: 36px;
+    color: var(--szoveg-szin);
+    text-align: justify;
+    hyphens: auto;
+}
+
+/* Idézet */
+.idezet {
+    margin: 40px 0 10px 0;
+    padding: 4px 0 4px 24px;
+    border-left: 3px solid var(--masodlagos-kek);
+    font-family: 'Lora', Georgia, serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--fokek);
+}
+
+.idezet footer {
+    margin-top: 10px;
+    font-family: 'Inter', sans-serif;
+    font-style: normal;
+    font-size: 0.85rem;
+    color: var(--mellekszoveg);
+    letter-spacing: 0.03em;
+}
+
+/* Mobilbarát megjelenés */
+@media (max-width: 600px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    .nap-kartya {
+        padding: 36px 24px;
+    }
+
+    .nap-szam {
+        font-size: 3.5rem;
+    }
+
+    .gondolat {
+        text-align: left;
+    }
+}
