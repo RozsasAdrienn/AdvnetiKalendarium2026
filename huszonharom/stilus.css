@@ -1,0 +1,98 @@
+/* Minden elemre vonatkozó alapbeállítások */
+body {
+    /* A háttérszín sötétzöld, karácsonyi hangulatú */
+    background-color: #1b4332; 
+    /* A betűtípus legyen tiszta és jól olvasható */
+    font-family: Arial, sans-serif; 
+    /* Középre igazítjuk a kártyát a képernyőn */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* A fehér doboz (kártya), amiben a szöveg van */
+.kartya {
+    background-color: #ffffff;
+    width: 350px;
+    padding: 30px; /* Belső margó, hogy ne érjen a szöveg a széléhez */
+    border-radius: 15px; /* Lekerekített sarkok */
+    text-align: center; /* Minden szöveg középre kerül */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3); /* Szép árnyék a doboz alá */
+    border: 4px solid #d90429; /* Piros keret */
+}
+
+/* A felső dátum felirat */
+.datum {
+    color: #555555;
+    font-size: 14px;
+    text-transform: uppercase; /* Nagybetűssé teszi */
+    letter-spacing: 2px; /* Kicsit szétHúzza a betűket */
+    margin: 0;
+}
+
+/* A hatalmas 26-os szám */
+h1 {
+    color: #d90429; /* Karácsonyi piros */
+    font-size: 80px;
+    margin: 10px 0;
+}
+
+.alcim {
+    color: #2d6a4f;
+    font-weight: bold;
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+/* A kis emojik mérete */
+.kep-helye {
+    font-size: 40px;
+    margin: 15px 0;
+}
+
+/* A fő szöveg beállítása */
+.szoveg {
+    color: #333333;
+    line-height: 1.5; /* Sorköz, hogy könnyebb legyen olvasni */
+    font-size: 15px;
+}
+
+/* A kis érdekesség doboz */
+.info-doboz {
+    background-color: #f8f9fa;
+    border-left: 4px solid #2d6a4f; /* Zöld csík a bal oldalára */
+    padding: 10px;
+    margin: 20px 0;
+    font-size: 14px;
+    color: #444444;
+    border-radius: 5px;
+}
+
+.info-doboz h3 {
+    margin: 0 0 5px 0;
+    color: #2d6a4f;
+}
+
+.info-doboz p {
+    margin: 0;
+}
+
+/* A gomb kinézete */
+.gomb {
+    display: inline-block;
+    background-color: #d90429;
+    color: #ffffff;
+    text-decoration: none; /* Eltünteti az aláhúzást a linkről */
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: bold;
+    margin-top: 10px;
+    transition: background-color 0.3s; /* Finom átmenet színváltáskor */
+}
+
+/* Mi történjen, ha ráviszed az egeret a gombra */
+.gomb:hover {
+    background-color: #9b001c; /* Sötétebb piros lesz */
+}
