@@ -1,0 +1,110 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #eef2f7;
+    color: #1e293b;
+    line-height: 1.6;
+    padding: 30px 15px;
+}
+
+.tarolo {
+    max-width: 640px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.1);
+    padding: 30px;
+}
+
+.navigacio {
+    margin-bottom: 20px;
+}
+
+.vissza-link {
+    display: inline-block;
+    text-decoration: none;
+    color: #2563eb;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background-color: #eff6ff;
+}
+
+.vissza-link:hover {
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+h1 {
+    text-align: center;
+    font-size: 34px;
+    color: #0f172a;
+    margin-bottom: 20px;
+}
+
+.boritokep {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 12px;
+    margin-bottom: 24px;
+}
+
+.idezet {
+    text-align: center;
+    font-style: italic;
+    color: #475569;
+    background-color: #f8fafc;
+    border-left: 4px solid #dc2626;
+    padding: 14px 20px;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 28px;
+}
+
+.nap-kartya {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+}
+
+.nap-lista {
+    list-style-type: none;
+}
+
+.nap-szam {
+    font-size: 64px;
+    font-weight: 700;
+    color: #dc2626;
+    line-height: 1.1;
+}
+
+.nap-nev {
+    font-size: 22px;
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.nap-info {
+    font-size: 16px;
+    color: #334155;
+    padding: 6px 0;
+    border-top: 1px solid #e2e8f0;
+}
+
+.lablec {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 14px;
+    color: #94a3b8;
+}
